@@ -2,6 +2,7 @@ from django.shortcuts import render
 from .forms import ApplicationForm
 from .models import Form
 from django.contrib import messages
+from django.core.mail import EmailMessage
 
 
 def index(request):
@@ -15,6 +16,10 @@ def index(request):
             occupation = form.cleaned_data['occupation']
             Form.objects.create(first_name=first_name, last_name=last_name,
                                 email=email, date=date, occupation=occupation)
-            messages.success(request, 'Your Form is submitted successfully')
 
+            message_body = f"A new job application was submitted. Thank you. \n{first_name}"
+            email_message = EmailMessage("Form Submission Conformation", message_body, to=[email])
+            email_message.send()
+
+            messages.success(request, 'Your Form is submitted successfully')
     return render(request, 'index.html')
