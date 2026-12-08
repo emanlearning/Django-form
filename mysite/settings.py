@@ -122,5 +122,6 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'g.eeman3742@gmail.com'
-EMAIL_HOST_PASSWORD = 'rhws fgtz omit mtrz'
+# input your email here and your email host password
+EMAIL_HOST_USER = 'xxxxxxxxx'
+EMAIL_HOST_PASSWORD = 'xxxxxxxxxxxx'
